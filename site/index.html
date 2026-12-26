@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ng Jie Ru</title>
+<meta name="claude:search" content="Personal website and portfolio of Ng Jie Ru, a junior backend engineer. A calm, spacious page in black, white and grey, in the manner of a product launch page. Two projects are each told as one animation that plays as you scroll: 50 withdrawals racing for one balance, and an AI tutor choosing its sources. A visitor can paste a job description to see which work matches it.">
+<meta name="description" content="Ng Jie Ru, junior backend engineer in Kuala Lumpur. Two projects, and a tool that matches me to your job description.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Main"><a href="#top">Jie Ru</a><a href="#wallet">Wallet</a><a href="#lms">AI tutor</a><a href="#route">Experience</a><a href="#contact">Contact</a></nav>
+<header id="top">
+  <h1>Ng Jie Ru</h1>
+  <p class="lead">Junior backend engineer in Kuala Lumpur. I build systems that stay correct when things get busy.</p>
+  <p class="btns"><a class="btn dark" href="#wallet">See my work</a><a class="btn" href="#route">Match me to your job</a></p>
+  <div class="win" id="win" aria-hidden="true"><small>Balance</small><b>1,000</b><ul><li><span>Withdrawal</span><span>100</span></li><li><span>Withdrawal</span><span>100</span></li><li><span>Withdrawal</span><span>100</span></li><li><span>Withdrawal</span><span>100</span></li></ul></div>
+</header>
+<main>
+  <section class="scene grey" id="wallet" aria-labelledby="wt"><div class="pin">
+    <div class="top"><p class="proj">Wallet Ledger API</p>
+      <div class="caps"><h2 id="wt">50 withdrawals. One account. The same moment.</h2><h2>The database lets them in one at a time.</h2><h2>10 paid. 40 refused. Exactly 0 left.</h2></div></div>
+    <div class="bal" aria-hidden="true"><b id="num">1,000</b><small>balance</small></div>
+    <div id="chips" role="img" aria-label="Animation: fifty withdrawals arrive at a balance of 1,000. Ten take 100 each, the balance stops at 0, and forty are refused."></div>
+  </div></section>
+  <section class="band grey detail">
+    <p class="big">This is a real test in the project. 50 withdrawals of 100 start together on a balance of 1,000, and exactly 10 succeed.</p>
+    <div><p>A banking API with deposits, withdrawals and transfers that are safe to retry. Every movement is written twice, like real bookkeeping, so the records can always be checked.</p><p>It runs on my own server, with made-up money only. I built it with Claude Code.</p>
+      <p class="soft">Java 21, Spring Boot, PostgreSQL, Kafka, Redis, Docker</p>
+      <p class="btns"><a class="btn dark" href="https://wallet-api.jieru.dev">Try it live</a><a class="btn" href="https://github.com/NGJIERU/wallet-api/blob/HEAD/backend/src/test/java/com/wallet/concurrency/HotAccountTest.java">See this test</a></p></div>
+  </section>
+  <section class="scene" id="lms" aria-labelledby="lt"><div class="pin">
+    <div class="top"><p class="proj">AI-powered learning platform</p>
+      <div class="caps"><h2 id="lt">An AI tutor that won't do your homework.</h2><h2>It only reads what the lecturer approved.</h2><h2>It picks the closest material by meaning.</h2><h2>Then it helps you find the answer yourself.</h2></div></div>
+    <div class="chat"><p class="say me">Just tell me: how many steps does binary search need for 1,000 items?</p>
+      <div class="stack"><ul id="cards"></ul>
+        <div class="say bot" id="bot"><p>Let's work it out. Each step throws away half of the list. After one step you have 500 items left. How many more times can you halve it before only one is left?</p><p class="src">Based on: Lecture 4: Searching, Binary search in pictures, Notes on halving</p></div></div></div>
+    <p class="note">Example conversation, drawn to show how it works</p>
+  </div></section>
+  <section class="band detail">
+    <p class="big">My final year project. The tutor is told to refuse direct answers to assignments and to ask guiding questions instead.</p>
+    <div><p>The platform collects material from arXiv, GitHub, YouTube and open courses, then holds it until a lecturer approves it. It also writes quizzes, explains why each wrong option is wrong, and suggests what to study next.</p><p>If the language model is down, the tutor can still reply using the approved material.</p>
+      <p class="soft">Next.js, FastAPI, PostgreSQL, Qwen2.5-72B, sentence-transformers</p>
+      <p class="btns"><a class="btn dark" href="https://github.com/NGJIERU/fyp-ai-lms">See the code</a></p></div>
+  </section>
+  <section class="band grey" id="route">
+    <div class="center"><h2>Am I right for your job?</h2><p class="lead">Paste the job description. I'll show where I have done that work, and what I'm missing.</p></div>
+    <form id="form"><label for="job">Job description</label><textarea id="job" rows="7" spellcheck="false"></textarea>
+      <div class="row"><div class="try"><span>Samples</span><button type="button" data-s="0">Java backend</button><button type="button" data-s="1">C# / .NET</button><button type="button" data-s="2">AI engineer</button></div><button class="go dark" type="submit">Check the match</button></div>
+      <small>This runs in your browser. Your text is not sent anywhere.</small></form>
+    <h3 class="exp" id="exp">Where I've been</h3>
+    <ol id="line"></ol>
+    <div id="result" aria-live="polite" tabindex="-1" hidden></div>
+  </section>
+</main>
+<footer class="band center" id="contact">
+  <h2>Let's talk.</h2><p class="lead">Send me the role, or ask me anything about the code.</p>
+  <p class="btns"><a class="btn dark" href="mailto:jieru0901@gmail.com">jieru0901@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/NGJIERU/">LinkedIn</a><a class="btn" href="https://github.com/NGJIERU">GitHub</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
